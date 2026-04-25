@@ -1,0 +1,333 @@
+/* ============================================
+   DigitalLogic Pro — Logic Gates & Circuit Styles
+   ============================================ */
+
+/* ---------- Gate Simulator ---------- */
+.gate-workspace {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: var(--space-xl);
+  min-height: 600px;
+}
+
+/* Gate Palette Sidebar */
+.gate-palette {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.gate-palette-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: rgba(15, 15, 46, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  cursor: grab;
+  transition: all var(--transition-base);
+}
+
+.gate-palette-item:hover {
+  border-color: rgba(0, 240, 255, 0.2);
+  background: rgba(0, 240, 255, 0.03);
+  transform: translateX(4px);
+}
+
+.gate-palette-item:active {
+  cursor: grabbing;
+}
+
+.gate-palette-item .gate-icon {
+  width: 48px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gate-palette-item .gate-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gate-palette-item .gate-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.gate-palette-item .gate-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Gate Canvas */
+.gate-canvas-container {
+  position: relative;
+  background: rgba(10, 10, 31, 0.4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 500px;
+}
+
+.gate-canvas-container .grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.gate-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+}
+
+/* Gate Elements on Canvas */
+.gate-element {
+  position: absolute;
+  cursor: move;
+  user-select: none;
+  transition: box-shadow var(--transition-base);
+}
+
+.gate-element:hover {
+  z-index: 10;
+}
+
+.gate-element.selected {
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.4));
+}
+
+.gate-element svg {
+  filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.1));
+}
+
+/* SVG Gate Styles */
+.gate-body {
+  fill: rgba(15, 15, 46, 0.8);
+  stroke: var(--neon-cyan);
+  stroke-width: 2;
+}
+
+.gate-body:hover {
+  fill: rgba(0, 240, 255, 0.05);
+}
+
+.gate-text {
+  fill: var(--text-primary);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.gate-pin {
+  fill: var(--text-secondary);
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+}
+
+.gate-pin.active {
+  fill: var(--neon-green);
+  stroke: var(--neon-green);
+  filter: drop-shadow(0 0 4px rgba(0, 255, 136, 0.4));
+}
+
+/* Wires */
+.wire {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 0.2s ease;
+}
+
+.wire.active {
+  stroke: var(--neon-green);
+  filter: drop-shadow(0 0 4px rgba(0, 255, 136, 0.3));
+}
+
+.wire.drawing {
+  stroke: var(--neon-cyan);
+  stroke-dasharray: 8 4;
+  animation: dash 0.5s linear infinite;
+}
+
+/* Input/Output Nodes */
+.io-node {
+  cursor: pointer;
+}
+
+.io-node circle {
+  transition: all var(--transition-base);
+}
+
+.io-node:hover circle {
+  r: 8;
+  filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.3));
+}
+
+/* LED Output */
+.led-output {
+  transition: all var(--transition-base);
+}
+
+.led-output.on {
+  fill: var(--neon-green);
+  filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.5));
+}
+
+.led-output.off {
+  fill: var(--text-muted);
+}
+
+/* Switch Input */
+.switch-input {
+  cursor: pointer;
+}
+
+.switch-input.on rect {
+  fill: rgba(0, 255, 136, 0.15);
+  stroke: var(--neon-green);
+}
+
+.switch-input.off rect {
+  fill: rgba(255, 255, 255, 0.03);
+  stroke: var(--text-muted);
+}
+
+/* ---------- Gate Reference Cards ---------- */
+.gate-reference-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+.gate-ref-card {
+  padding: var(--space-xl);
+}
+
+.gate-ref-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.gate-ref-header .gate-symbol {
+  width: 64px;
+  height: 48px;
+}
+
+.gate-ref-header h4 {
+  font-size: var(--text-lg);
+}
+
+.gate-ref-header .gate-equation {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--neon-cyan);
+  margin-top: 4px;
+}
+
+.gate-truth-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.gate-truth-table th {
+  padding: 8px;
+  color: var(--neon-cyan);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+  font-weight: 600;
+  text-align: center;
+}
+
+.gate-truth-table td {
+  padding: 6px 8px;
+  text-align: center;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.gate-truth-table td.out-1 {
+  color: var(--neon-green);
+  font-weight: 600;
+}
+
+.gate-truth-table td.out-0 {
+  color: var(--text-muted);
+}
+
+/* ---------- Circuit Visualizer ---------- */
+.circuit-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.circuit-container {
+  background: rgba(10, 10, 31, 0.4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  min-height: 400px;
+  overflow-x: auto;
+}
+
+.circuit-svg {
+  width: 100%;
+  min-height: 350px;
+}
+
+.circuit-ascii {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--neon-green);
+  background: rgba(0, 0, 0, 0.3);
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.4;
+}
+
+.circuit-mode-tabs {
+  display: flex;
+  gap: 2px;
+  background: rgba(15, 15, 46, 0.3);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  border: 1px solid var(--glass-border);
+  width: fit-content;
+}
+
+@media (max-width: 768px) {
+  .gate-workspace {
+    grid-template-columns: 1fr;
+  }
+  
+  .gate-palette {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  
+  .gate-palette-item {
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .gate-reference-grid {
+    grid-template-columns: 1fr;
+  }
+}

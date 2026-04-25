@@ -1,0 +1,306 @@
+/* ============================================
+   DigitalLogic Pro — Truth Table Styles
+   ============================================ */
+
+.truth-table-workspace {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.tt-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* ---------- Truth Table ---------- */
+.truth-table-container {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+}
+
+.truth-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-mono);
+}
+
+.truth-table thead th {
+  padding: 14px 20px;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.06);
+  border-bottom: 2px solid rgba(0, 240, 255, 0.15);
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  letter-spacing: 0.05em;
+}
+
+.truth-table thead th.output-header {
+  color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.06);
+  border-bottom-color: rgba(0, 255, 136, 0.15);
+}
+
+.truth-table thead th:first-child {
+  border-radius: var(--radius-md) 0 0 0;
+}
+
+.truth-table thead th:last-child {
+  border-radius: 0 var(--radius-md) 0 0;
+}
+
+.truth-table tbody tr {
+  transition: all var(--transition-base);
+}
+
+.truth-table tbody tr:hover {
+  background: rgba(0, 240, 255, 0.03);
+}
+
+.truth-table tbody tr:nth-child(even) {
+  background: rgba(15, 15, 46, 0.3);
+}
+
+.truth-table tbody tr:nth-child(even):hover {
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.truth-table tbody td {
+  padding: 12px 20px;
+  text-align: center;
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all var(--transition-base);
+}
+
+.truth-table tbody td.row-num {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  width: 50px;
+}
+
+.truth-table tbody td.input-val {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.truth-table tbody td.output-cell {
+  cursor: pointer;
+  position: relative;
+  font-weight: 600;
+}
+
+.truth-table tbody td.output-cell[data-value="1"] {
+  color: var(--neon-green);
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.3);
+}
+
+.truth-table tbody td.output-cell[data-value="0"] {
+  color: var(--text-muted);
+}
+
+.truth-table tbody td.output-cell[data-value="x"] {
+  color: var(--neon-yellow);
+  font-style: italic;
+}
+
+.truth-table tbody td.output-cell:hover {
+  background: rgba(0, 240, 255, 0.05);
+}
+
+/* Row highlight for minterms */
+.truth-table tbody tr.minterm-row {
+  background: rgba(0, 255, 136, 0.03);
+}
+
+.truth-table tbody tr.maxterm-row {
+  background: rgba(255, 45, 124, 0.03);
+}
+
+/* ---------- Expression Input ---------- */
+.tt-expression-input {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-end;
+}
+
+.tt-expression-input .input-group {
+  flex: 1;
+}
+
+.tt-operator-btns {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  margin-top: var(--space-sm);
+}
+
+.tt-operator-btn {
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--neon-purple);
+  border: 1px solid rgba(180, 74, 255, 0.2);
+  border-radius: var(--radius-sm);
+  background: rgba(180, 74, 255, 0.05);
+  transition: all var(--transition-base);
+}
+
+.tt-operator-btn:hover {
+  background: rgba(180, 74, 255, 0.15);
+  border-color: var(--neon-purple);
+}
+
+/* ---------- Sidebar Results ---------- */
+.tt-sidebar .result-section {
+  margin-bottom: var(--space-lg);
+}
+
+.tt-sidebar .result-section h4 {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.minterm-list, .maxterm-list {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.8;
+  word-break: break-all;
+}
+
+.minterm-list span {
+  color: var(--neon-green);
+}
+
+.maxterm-list span {
+  color: var(--neon-pink);
+}
+
+@media (max-width: 1024px) {
+  .truth-table-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   Boolean Algebra Styles (shared file)
+   ============================================ */
+
+.boolean-workspace {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.bool-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* Steps Display */
+.simplification-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.simp-step {
+  padding: var(--space-lg);
+  background: rgba(15, 15, 46, 0.3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-lg);
+  transition: all var(--transition-base);
+}
+
+.simp-step:hover {
+  border-color: rgba(0, 240, 255, 0.15);
+  background: rgba(0, 240, 255, 0.02);
+}
+
+.simp-step .step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--neon-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.simp-step .step-content {
+  flex: 1;
+}
+
+.simp-step .step-expression {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.simp-step .step-law {
+  font-size: var(--text-sm);
+  color: var(--neon-purple);
+  font-style: italic;
+}
+
+/* Laws Reference Card */
+.laws-reference {
+  position: sticky;
+  top: 90px;
+}
+
+.law-item {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.law-item:last-child {
+  border-bottom: none;
+}
+
+.law-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-xs);
+}
+
+.law-formula {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .boolean-workspace {
+    grid-template-columns: 1fr;
+  }
+  
+  .laws-reference {
+    position: static;
+  }
+}

@@ -1,0 +1,412 @@
+/* ============================================
+   DigitalLogic Pro — K-Map Styles
+   ============================================ */
+
+.kmap-workspace {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.kmap-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+/* ---------- Variable Tabs ---------- */
+.var-tabs {
+  display: flex;
+  gap: 2px;
+  background: rgba(15, 15, 46, 0.3);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  border: 1px solid var(--glass-border);
+  width: fit-content;
+}
+
+.var-tab {
+  padding: 10px 24px;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+  letter-spacing: 0.03em;
+}
+
+.var-tab:hover {
+  color: var(--text-primary);
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.var-tab.active {
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.12);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+/* ---------- K-Map Grid ---------- */
+.kmap-container {
+  position: relative;
+  display: inline-block;
+}
+
+.kmap-grid-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.kmap-5var-wrapper, .kmap-6var-wrapper {
+  display: flex;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.kmap-sub-label {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  color: var(--neon-purple);
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.05em;
+}
+
+.kmap-table {
+  border-collapse: separate;
+  border-spacing: 3px;
+  margin: 0 auto;
+}
+
+.kmap-table th {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--neon-cyan);
+  padding: 8px 12px;
+  text-align: center;
+  position: relative;
+}
+
+.kmap-table th.row-header {
+  color: var(--neon-purple);
+}
+
+.kmap-table th.corner {
+  position: relative;
+}
+
+.kmap-table th.corner::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: var(--text-muted);
+  transform: rotate(-45deg);
+}
+
+.kmap-var-label {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.kmap-var-label.top {
+  color: var(--neon-cyan);
+}
+
+.kmap-var-label.left {
+  color: var(--neon-purple);
+}
+
+/* ---------- K-Map Cells ---------- */
+.kmap-cell {
+  width: 60px;
+  height: 60px;
+  text-align: center;
+  vertical-align: middle;
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(15, 15, 46, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  user-select: none;
+}
+
+.kmap-cell:hover {
+  border-color: rgba(0, 240, 255, 0.3);
+  background: rgba(0, 240, 255, 0.05);
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+.kmap-cell[data-value="1"] {
+  color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.08);
+  border-color: rgba(0, 255, 136, 0.2);
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+.kmap-cell[data-value="0"] {
+  color: var(--text-muted);
+}
+
+.kmap-cell[data-value="x"] {
+  color: var(--neon-yellow);
+  background: rgba(255, 215, 0, 0.06);
+  border-color: rgba(255, 215, 0, 0.15);
+  font-style: italic;
+}
+
+.kmap-cell .cell-minterm {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ---------- Group Overlays ---------- */
+.kmap-groups-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.kmap-group {
+  position: absolute;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+  opacity: 0;
+  animation: group-appear 0.5s ease forwards;
+}
+
+@keyframes group-appear {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* 8 distinct group colors */
+.kmap-group.group-0 { 
+  border: 2.5px solid rgba(0, 240, 255, 0.7); 
+  background: rgba(0, 240, 255, 0.08);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.15);
+}
+.kmap-group.group-1 { 
+  border: 2.5px solid rgba(255, 45, 124, 0.7); 
+  background: rgba(255, 45, 124, 0.08);
+  box-shadow: 0 0 12px rgba(255, 45, 124, 0.15);
+}
+.kmap-group.group-2 { 
+  border: 2.5px solid rgba(0, 255, 136, 0.7); 
+  background: rgba(0, 255, 136, 0.08);
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.15);
+}
+.kmap-group.group-3 { 
+  border: 2.5px solid rgba(255, 215, 0, 0.7); 
+  background: rgba(255, 215, 0, 0.08);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.15);
+}
+.kmap-group.group-4 { 
+  border: 2.5px solid rgba(180, 74, 255, 0.7); 
+  background: rgba(180, 74, 255, 0.08);
+  box-shadow: 0 0 12px rgba(180, 74, 255, 0.15);
+}
+.kmap-group.group-5 { 
+  border: 2.5px solid rgba(255, 107, 53, 0.7); 
+  background: rgba(255, 107, 53, 0.08);
+  box-shadow: 0 0 12px rgba(255, 107, 53, 0.15);
+}
+.kmap-group.group-6 { 
+  border: 2.5px solid rgba(77, 124, 255, 0.7); 
+  background: rgba(77, 124, 255, 0.08);
+  box-shadow: 0 0 12px rgba(77, 124, 255, 0.15);
+}
+.kmap-group.group-7 { 
+  border: 2.5px solid rgba(255, 255, 255, 0.5); 
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Input Mode ---------- */
+.kmap-input-mode {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.kmap-input-mode .mode-btn {
+  padding: 8px 16px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.kmap-input-mode .mode-btn.active {
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+}
+
+.minterm-input {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-top: var(--space-md);
+}
+
+.minterm-input .neon-input {
+  flex: 1;
+}
+
+/* ---------- Result Panel ---------- */
+.kmap-results {
+  position: sticky;
+  top: 90px;
+}
+
+.result-expression {
+  padding: var(--space-lg);
+  background: rgba(0, 240, 255, 0.03);
+  border: 1px solid rgba(0, 240, 255, 0.1);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+}
+
+.result-label {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+}
+
+.result-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  color: var(--neon-green);
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+.result-value .term {
+  display: inline-block;
+  padding: 2px 6px;
+  margin: 2px;
+  border-radius: 4px;
+  transition: all var(--transition-base);
+}
+
+.result-value .term:hover {
+  background: rgba(0, 255, 136, 0.1);
+}
+
+.result-minterms {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* ---------- Steps Panel ---------- */
+.steps-panel {
+  margin-top: var(--space-lg);
+}
+
+.step-item {
+  padding: var(--space-md);
+  border-left: 2px solid var(--glass-border);
+  margin-left: var(--space-sm);
+  padding-left: var(--space-lg);
+  position: relative;
+  margin-bottom: var(--space-sm);
+}
+
+.step-item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: var(--space-md);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--neon-cyan);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.step-item .step-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--neon-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-xs);
+}
+
+.step-item .step-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* ---------- Controls Bar ---------- */
+.kmap-controls {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.kmap-controls .control-group {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .kmap-workspace {
+    grid-template-columns: 1fr;
+  }
+  
+  .kmap-results {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .kmap-cell {
+    width: 48px;
+    height: 48px;
+    font-size: var(--text-base);
+  }
+  
+  .kmap-5var-wrapper, .kmap-6var-wrapper {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .kmap-cell {
+    width: 40px;
+    height: 40px;
+    font-size: var(--text-sm);
+  }
+}
